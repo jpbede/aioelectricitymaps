@@ -70,8 +70,11 @@ every error with a `code`:
   `ElectricityMapsConnectionError`, which is also raised when the API can't be
   reached; retry those after `retry_after` seconds.
 
-The other endpoints call `/v3`, whose errors have no `code`, so they are
-mapped by HTTP status alone.
+An error without a `code`, such as one from the other endpoints, which call
+`/v3`, is mapped by its HTTP status. A 401 or 403 only raises
+`ElectricityMapsInvalidTokenError` or `ElectricityMapsNotLicensedError` when the
+API answered it with JSON. One from a proxy in front of the API, such as a
+firewall's block page, raises `ElectricityMapsConnectionError`.
 
 ## Changelog & Releases
 

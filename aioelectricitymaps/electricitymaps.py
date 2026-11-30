@@ -53,11 +53,16 @@ _ERROR_FOR_CODE: dict[str, type[ElectricityMapsError]] = {
 }
 
 
-def _error_for_status(status: int) -> type[ElectricityMapsError]:
-    """Return the error for a response without a known error code."""
-    if status == HTTPStatus.UNAUTHORIZED:
+def _error_for_status(status: int, *, from_api: bool) -> type[ElectricityMapsError]:
+    """Return the error for a response without a known error code.
+
+    A 401 or 403 only says something about the token when the API answered it:
+    one from a proxy in front of the API, such as a firewall's block page, is a
+    connection error like any other.
+    """
+    if from_api and status == HTTPStatus.UNAUTHORIZED:
         return ElectricityMapsInvalidTokenError
-    if status == HTTPStatus.FORBIDDEN:
+    if from_api and status == HTTPStatus.FORBIDDEN:
         return ElectricityMapsNotLicensedError
     if status == HTTPStatus.TOO_MANY_REQUESTS:
         return ElectricityMapsRateLimitError
@@ -90,17 +95,22 @@ def _error_from_response(
     """Return the error for an API response with an HTTP error status.
 
     The API answers `{status: "error", code, message}` on `/v5/home-assistant`
-    and `{error, message}` elsewhere; proxies in front of it may answer HTML.
+    and `{error, message}` elsewhere, so only its errors are JSON objects;
+    proxies in front of it answer HTML or plain text.
     """
     try:
         payload = orjson.loads(body)
     except orjson.JSONDecodeError:
-        payload = {}
-    if not isinstance(payload, dict):
+        payload = None
+    from_api = isinstance(payload, dict)
+    if not from_api:
         payload = {}
 
     code = _string_field(payload, "code")
-    error = _ERROR_FOR_CODE.get(code or "") or _error_for_status(status)
+    error = _ERROR_FOR_CODE.get(code or "") or _error_for_status(
+        status,
+        from_api=from_api,
+    )
     message = (
         _string_field(payload, "message")
         or _string_field(payload, "error")
