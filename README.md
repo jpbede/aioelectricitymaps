@@ -41,6 +41,38 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
+## Error handling
+
+Every error derives from `ElectricityMapsError`. Errors raised for an API
+response carry the HTTP `status`, the error `code` the API sent (if any) and
+the `Retry-After` header in seconds as `retry_after` (if any). `str(error)` is
+the message the API sent.
+
+`carbon_intensity_for_home_assistant` calls `/v5/home-assistant`, which names
+every error with a `code`:
+
+| Exception                                | HTTP status | `code`                                                      |
+| ---------------------------------------- | ----------- | ----------------------------------------------------------- |
+| `ElectricityMapsInvalidLocationError`    | 400         | `invalid_location`                                          |
+| `ElectricityMapsInvalidTokenError`       | 401         | `api_key_missing`, `api_key_not_found` or `api_key_revoked` |
+| `ElectricityMapsNotLicensedError`        | 403         | `not_licensed`                                              |
+| `ElectricityMapsLocationNotCoveredError` | 404         | `location_not_covered`                                      |
+| `ElectricityMapsZoneNotFoundError`       | 404         | `zone_not_found`                                            |
+| `ElectricityMapsRateLimitError`          | 429         | none                                                        |
+| `ElectricityMapsServerError`             | 5xx         | `internal_error`, `service_unavailable` or none             |
+| `ElectricityMapsNoDataError`             | 200         | none (the zone has no data)                                 |
+
+- `ElectricityMapsNotLicensedError` is not an `ElectricityMapsInvalidTokenError`:
+  the API key is valid but not licensed for the zone, so asking for a new key
+  doesn't fix it.
+- The three location errors derive from `ElectricityMapsLocationError`.
+- `ElectricityMapsRateLimitError` and `ElectricityMapsServerError` derive from
+  `ElectricityMapsConnectionError`, which is also raised when the API can't be
+  reached; retry those after `retry_after` seconds.
+
+The other endpoints call `/v3`, whose errors have no `code`, so they are
+mapped by HTTP status alone.
+
 ## Changelog & Releases
 
 This repository keeps a change log using [GitHub's releases][releases]

@@ -23,7 +23,7 @@ async def aiointercept_fixture() -> AsyncGenerator[aiointercept, None]:
 def _mock_response(responses: aiointercept) -> None:
     """Mock an API response."""
     url_pattern = re.compile(
-        r"^https://api\.electricitymaps\.com/v3/home-assistant\?.*$",
+        r"^https://api\.electricitymaps\.com/v5/home-assistant\?.*$",
     )
     responses.get(
         url_pattern,
@@ -37,7 +37,7 @@ def _mock_response(responses: aiointercept) -> None:
 def _mock_broken_response(responses: aiointercept) -> None:
     """Mock a bad API response."""
     responses.get(
-        "https://api.electricitymaps.com/v3/home-assistant",
+        "https://api.electricitymaps.com/v5/home-assistant",
         status=200,
         headers={"Content-Type": "application/json"},
         body='{"status": "ok"',

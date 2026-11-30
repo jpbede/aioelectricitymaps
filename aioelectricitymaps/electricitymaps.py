@@ -3,17 +3,26 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from http import HTTPStatus
 import logging
 import socket
-from typing import TYPE_CHECKING, Self
+from typing import TYPE_CHECKING, Any, Self
 
-from aiohttp import ClientError, ClientResponseError, ClientSession
+from aiohttp import ClientError, ClientSession, hdrs
+import orjson
 
 from .const import ApiEndpoints
 from .exceptions import (
     ElectricityMapsConnectionError,
     ElectricityMapsConnectionTimeoutError,
+    ElectricityMapsError,
+    ElectricityMapsInvalidLocationError,
     ElectricityMapsInvalidTokenError,
+    ElectricityMapsLocationNotCoveredError,
+    ElectricityMapsNotLicensedError,
+    ElectricityMapsRateLimitError,
+    ElectricityMapsServerError,
+    ElectricityMapsZoneNotFoundError,
 )
 from .models import (
     CarbonIntensityHistory,
@@ -29,6 +38,82 @@ if TYPE_CHECKING:
     from .request import BaseRequest, CoordinatesRequest, ZoneRequest
 
 _LOGGER = logging.getLogger(__name__)
+
+_ERROR_FOR_CODE: dict[str, type[ElectricityMapsError]] = {
+    code: error
+    for error in (
+        ElectricityMapsInvalidLocationError,
+        ElectricityMapsInvalidTokenError,
+        ElectricityMapsLocationNotCoveredError,
+        ElectricityMapsNotLicensedError,
+        ElectricityMapsServerError,
+        ElectricityMapsZoneNotFoundError,
+    )
+    for code in error.error_codes
+}
+
+
+def _error_for_status(status: int) -> type[ElectricityMapsError]:
+    """Return the error for a response without a known error code."""
+    if status == HTTPStatus.UNAUTHORIZED:
+        return ElectricityMapsInvalidTokenError
+    if status == HTTPStatus.FORBIDDEN:
+        return ElectricityMapsNotLicensedError
+    if status == HTTPStatus.TOO_MANY_REQUESTS:
+        return ElectricityMapsRateLimitError
+    if status >= HTTPStatus.INTERNAL_SERVER_ERROR:
+        return ElectricityMapsServerError
+    return ElectricityMapsConnectionError
+
+
+def _parse_retry_after(value: str | None) -> int | None:
+    """Return the `Retry-After` header in seconds, if it is given in seconds."""
+    if value is None:
+        return None
+    try:
+        return max(int(value), 0)
+    except ValueError:
+        return None
+
+
+def _string_field(payload: dict[str, Any], key: str) -> str | None:
+    """Return the field of an error body if it is a non-empty string."""
+    value = payload.get(key)
+    return value if isinstance(value, str) and value else None
+
+
+def _error_from_response(
+    status: int,
+    body: str,
+    retry_after: str | None,
+) -> ElectricityMapsError:
+    """Return the error for an API response with an HTTP error status.
+
+    The API answers `{status: "error", code, message}` on `/v5/home-assistant`
+    and `{error, message}` elsewhere; proxies in front of it may answer HTML.
+    """
+    try:
+        payload = orjson.loads(body)
+    except orjson.JSONDecodeError:
+        payload = {}
+    if not isinstance(payload, dict):
+        payload = {}
+
+    code = _string_field(payload, "code")
+    error = _ERROR_FOR_CODE.get(code or "") or _error_for_status(status)
+    message = (
+        _string_field(payload, "message")
+        or _string_field(payload, "error")
+        or error.default_message
+        or f"Electricity Maps API answered with HTTP status {status}"
+    )
+
+    return error(
+        message,
+        status=status,
+        code=code,
+        retry_after=_parse_retry_after(retry_after),
+    )
 
 
 @dataclass(kw_only=True)
@@ -66,7 +151,6 @@ class ElectricityMaps:
                 headers=headers,
                 params=params,
             ) as response:
-                response.raise_for_status()
                 response_text = await response.text()
         except TimeoutError as exception:
             msg = "Timeout occurred while connecting to the Electricity Maps API"
@@ -75,10 +159,6 @@ class ElectricityMaps:
             ClientError,
             socket.gaierror,
         ) as exception:
-            if isinstance(exception, ClientResponseError) and exception.status == 401:
-                msg = "The given token is invalid"
-                raise ElectricityMapsInvalidTokenError(msg) from exception
-
             msg = "Error occurred while communicating to the Electricity Maps API"
             raise ElectricityMapsConnectionError(msg) from exception
 
@@ -87,6 +167,13 @@ class ElectricityMaps:
             response.status,
             response_text,
         )
+
+        if not response.ok:
+            raise _error_from_response(
+                response.status,
+                response_text,
+                response.headers.get(hdrs.RETRY_AFTER),
+            )
 
         return response_text
 

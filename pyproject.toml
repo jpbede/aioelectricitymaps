@@ -89,6 +89,10 @@ warn_unused_ignores = true
 ignore = [
   "tests",
 ]
+# C extensions pylint may only introspect when allowed to load them
+extension-pkg-allow-list = [
+  "orjson",
+]
 
 [tool.pylint.BASIC]
 good-names = [
