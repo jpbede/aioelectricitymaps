@@ -160,8 +160,14 @@ class ElectricityMaps:
                 url,
                 headers=headers,
                 params=params,
+                # Errors are parsed below, even on a session that raises for them
+                raise_for_status=False,
             ) as response:
-                response_text = await response.text()
+                # An error body only feeds the error message, so it must not
+                # fail to decode
+                response_text = await response.text(
+                    errors="strict" if response.ok else "replace",
+                )
         except TimeoutError as exception:
             msg = "Timeout occurred while connecting to the Electricity Maps API"
             raise ElectricityMapsConnectionTimeoutError(msg) from exception

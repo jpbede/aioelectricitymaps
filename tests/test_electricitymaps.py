@@ -342,6 +342,45 @@ def test_every_error_code_has_an_error() -> None:
     assert set(_ERROR_FOR_CODE) == set(ErrorCode)
 
 
+async def test_session_raising_for_status(responses: aiointercept) -> None:
+    """Test errors are parsed on a session that raises for error statuses."""
+    responses.get(
+        HOME_ASSISTANT_URL,
+        status=401,
+        headers=JSON,
+        body=orjson.dumps(
+            {"status": "error", "code": "api_key_revoked", "message": "Revoked"},
+        ),
+    )
+    async with (
+        aiohttp.ClientSession(raise_for_status=True) as session,
+        ElectricityMaps(token="abc123", session=session) as client,
+    ):
+        with pytest.raises(ElectricityMapsInvalidTokenError) as exc_info:
+            await client.carbon_intensity_for_home_assistant(ZoneRequest("DE"))
+    assert exc_info.value.status == 401
+    assert exc_info.value.code == "api_key_revoked"
+
+
+async def test_error_body_with_invalid_encoding(
+    electricitymaps_client: ElectricityMaps,
+    responses: aiointercept,
+) -> None:
+    """Test an error body that doesn't decode is still mapped by its status."""
+    responses.get(
+        HOME_ASSISTANT_URL,
+        status=503,
+        headers={"Content-Type": "text/html; charset=utf-8"},
+        body=b"<html>\xff\xfe Service unavailable</html>",
+    )
+    with pytest.raises(ElectricityMapsServerError) as exc_info:
+        await electricitymaps_client.carbon_intensity_for_home_assistant(
+            ZoneRequest("DE"),
+        )
+    assert exc_info.value.status == 503
+    assert str(exc_info.value) == "Electricity Maps API answered with HTTP status 503"
+
+
 async def test_v3_endpoint_errors(
     electricitymaps_client: ElectricityMaps,
     responses: aiointercept,

@@ -68,7 +68,9 @@ every error with a `code`:
 - The three location errors derive from `ElectricityMapsLocationError`.
 - `ElectricityMapsRateLimitError` and `ElectricityMapsServerError` derive from
   `ElectricityMapsConnectionError`, which is also raised when the API can't be
-  reached; retry those after `retry_after` seconds.
+  reached; retry those after `retry_after` seconds. `retry_after` is `None`
+  when the API couldn't be reached or didn't send a `Retry-After` in seconds,
+  so fall back to your own delay or backoff then.
 
 An error without a `code`, such as one from the other endpoints, which call
 `/v3`, is mapped by its HTTP status. A 401 or 403 only raises
