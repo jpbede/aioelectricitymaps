@@ -173,7 +173,7 @@ async def test_home_assistant_errors(
         await electricitymaps_client.carbon_intensity_for_home_assistant(
             ZoneRequest("DE"),
         )
-    assert type(exc_info.value) is expected_exception
+    assert exc_info.type is expected_exception
     assert exc_info.value.status == status
     assert exc_info.value.code == code
     assert exc_info.value.retry_after == retry_after
@@ -308,7 +308,7 @@ async def test_errors_without_known_code(
         await electricitymaps_client.carbon_intensity_for_home_assistant(
             ZoneRequest("DE"),
         )
-    assert type(exc_info.value) is expected_exception
+    assert exc_info.type is expected_exception
     assert exc_info.value.status == status
     assert exc_info.value.code == expected_code
     assert exc_info.value.retry_after == expected_retry_after
