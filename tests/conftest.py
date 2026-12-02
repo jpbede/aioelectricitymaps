@@ -1,10 +1,10 @@
 """Fixtures for aioelectricitymaps tests."""
 
-from collections.abc import AsyncGenerator, Generator
+from collections.abc import AsyncGenerator
 import re
 
 import aiohttp
-from aioresponses import aioresponses
+from aiointercept import aiointercept
 import pytest
 
 from aioelectricitymaps import ElectricityMaps
@@ -13,14 +13,14 @@ from . import load_fixture
 
 
 @pytest.fixture(name="responses")
-def aioresponses_fixture() -> Generator[aioresponses, None, None]:
-    """Return aioresponses fixture."""
-    with aioresponses() as mocked_responses:
+async def aiointercept_fixture() -> AsyncGenerator[aiointercept, None]:
+    """Return aiointercept fixture intercepting the real API host."""
+    async with aiointercept(mock_external_urls=True) as mocked_responses:
         yield mocked_responses
 
 
 @pytest.fixture(name="mock_response")
-def _mock_response(responses: aioresponses) -> None:
+def _mock_response(responses: aiointercept) -> None:
     """Mock an API response."""
     url_pattern = re.compile(
         r"^https://api\.electricitymaps\.com/v3/home-assistant\?.*$",
@@ -34,7 +34,7 @@ def _mock_response(responses: aioresponses) -> None:
 
 
 @pytest.fixture(name="mock_broken_response")
-def _mock_broken_response(responses: aioresponses) -> None:
+def _mock_broken_response(responses: aiointercept) -> None:
     """Mock a bad API response."""
     responses.get(
         "https://api.electricitymaps.com/v3/home-assistant",

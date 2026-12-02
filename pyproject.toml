@@ -41,7 +41,7 @@ mypy = "2.4.1"
 ruff = "0.17.6"
 syrupy = "7.0.3"
 yamllint = "1.38.0"
-aioresponses = "0.7.9"
+aiointercept = "1.0.0"
 
 [tool.poetry.urls]
 "Bug Tracker" = "https://github.com/jpbede/aioelectricitymaps/issues"
