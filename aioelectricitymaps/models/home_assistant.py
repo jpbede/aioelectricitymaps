@@ -46,8 +46,11 @@ class HomeAssistantCarbonIntensityResponse(DataClassORJSONMixin):
 class HomeAssistantCarbonIntensityData:
     """Data field."""
 
-    carbon_intensity: float = field(metadata=field_options(alias="carbonIntensity"))
-    fossil_fuel_percentage: float = field(
+    # `None` when the API has no value for the signal
+    carbon_intensity: float | None = field(
+        metadata=field_options(alias="carbonIntensity"),
+    )
+    fossil_fuel_percentage: float | None = field(
         metadata=field_options(alias="fossilFuelPercentage"),
     )
 

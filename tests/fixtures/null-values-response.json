@@ -1,0 +1,11 @@
+{
+  "_disclaimer": "This data is the exclusive property of Electricity Maps and/or related parties. If you're in doubt about your rights to use this data, please contact api@electricitymaps.com",
+  "status": "ok",
+  "countryCode": "DE",
+  "data": {
+    "datetime": "2026-11-30T13:05:00.000Z",
+    "carbonIntensity": null,
+    "fossilFuelPercentage": null
+  },
+  "units": { "carbonIntensity": "gCO2eq/kWh" }
+}
