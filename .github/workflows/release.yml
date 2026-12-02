@@ -45,6 +45,9 @@ jobs:
           print-hash: true
       - name: ✍️ Sign published artifacts
         uses: sigstore/gh-action-sigstore-python@v3.5.0
+        env:
+          # Let uv use the signing action's activated virtual environment.
+          UV_PYTHON: ""
         with:
           inputs: ./dist/*.tar.gz ./dist/*.whl
           release-signing-artifacts: true
