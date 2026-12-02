@@ -1,14 +1,12 @@
-[tool.poetry]
+[project]
 name = "aioelectricitymaps"
 version = "0.0.0"
 description = "Async Python 3 wrapper for Electricity maps"
-authors = ["Jan-Philipp Benecke <jan-philipp@bnck.me>"]
-repository = "https://github.com/jpbede/aioelectricitymaps"
-license = "MIT License"
+authors = [{ name = "Jan-Philipp Benecke", email = "jan-philipp@bnck.me" }]
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
-packages = [
-  { include = "aioelectricitymaps" }
-]
+requires-python = ">=3.11"
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Framework :: AsyncIO",
@@ -20,32 +18,34 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Topic :: Software Development :: Libraries :: Python Modules",
 ]
+dependencies = [
+  "aiohttp>=3.8.0",
+  "mashumaro>=3.11",
+  "orjson>=3.9.8",
+]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-aiohttp = ">=3.8.0"
-mashumaro = ">=3.11"
-orjson = ">=3.9.8"
-
-[tool.poetry.group.dev.dependencies]
-codespell = "2.4.3"
-covdefaults = "2.3.0"
-coverage = {version = "7.18.0", extras = ["toml"]}
-pylint = "4.1.5"
-pytest = "9.2.0"
-pytest-asyncio = "1.5.0"
-pytest-cov = "7.1.0"
-pre-commit = "==4.7.0"
-pre-commit-hooks = "6.0.0"
-mypy = "2.4.1"
-ruff = "0.17.6"
-syrupy = "7.0.3"
-yamllint = "1.38.0"
-aiointercept = "1.0.0"
-
-[tool.poetry.urls]
+[project.urls]
+Repository = "https://github.com/jpbede/aioelectricitymaps"
 "Bug Tracker" = "https://github.com/jpbede/aioelectricitymaps/issues"
 Changelog = "https://github.com/jpbede/aioelectricitymaps/releases"
+
+[dependency-groups]
+dev = [
+  "aiointercept==1.0.0",
+  "codespell==2.4.3",
+  "covdefaults==2.3.0",
+  "coverage[toml]==7.18.0",
+  "mypy==2.4.1",
+  "pre-commit==4.7.0",
+  "pre-commit-hooks==6.0.0",
+  "pylint==4.1.5",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.6",
+  "syrupy==7.0.3",
+  "yamllint==1.38.0",
+]
 
 [tool.coverage.report]
 show_missing = true
@@ -167,6 +167,9 @@ combine-as-imports = true
 [tool.ruff.lint.mccabe]
 max-complexity = 25
 
+[tool.uv.build-backend]
+module-root = ""
+
 [build-system]
-build-backend = "poetry.core.masonry.api"
-requires = ["poetry-core>=1.0.0"]
+build-backend = "uv_build"
+requires = ["uv_build>=0.10.7,<0.11"]
