@@ -1,6 +1,9 @@
 """Tests for the electricitymaps.com client."""
 
-from aioresponses import aioresponses
+import asyncio
+
+import aiohttp
+from aiointercept import CallbackResult, aiointercept
 import pytest
 from syrupy.assertion import SnapshotAssertion
 
@@ -47,7 +50,7 @@ async def test_carbon_intensity_by_coordinates(
 
 async def test_catching_client_error(
     electricitymaps_client: ElectricityMaps,
-    responses: aioresponses,
+    responses: aiointercept,
 ) -> None:
     """Test JSON response is handled correctly with given session."""
     responses.get(
@@ -64,7 +67,7 @@ async def test_catching_client_error(
 
 async def test_zones_request(
     electricitymaps_client: ElectricityMaps,
-    responses: aioresponses,
+    responses: aiointercept,
     snapshot: SnapshotAssertion,
 ) -> None:
     """Test zones request."""
@@ -77,24 +80,28 @@ async def test_zones_request(
     assert await electricitymaps_client.zones() == snapshot
 
 
-async def test_timeout(
-    electricitymaps_client: ElectricityMaps,
-    responses: aioresponses,
-) -> None:
+async def test_timeout(responses: aiointercept) -> None:
     """Test request timeout."""
-    responses.add(
+
+    async def slow_response(*_args: object, **_kwargs: object) -> CallbackResult:
+        await asyncio.sleep(1)
+        return CallbackResult(status=200)
+
+    responses.get(
         "https://api.electricitymaps.com/v3/home-assistant?zone=DE",
-        timeout=True,
+        callback=slow_response,
     )
-    with pytest.raises(ElectricityMapsConnectionTimeoutError):
-        await electricitymaps_client.carbon_intensity_for_home_assistant(
-            ZoneRequest("DE"),
-        )
+    async with (
+        aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=0.1)) as session,
+        ElectricityMaps(token="abc123", session=session) as em,
+    ):
+        with pytest.raises(ElectricityMapsConnectionTimeoutError):
+            await em.carbon_intensity_for_home_assistant(ZoneRequest("DE"))
 
 
 async def test_invalid_token(
     electricitymaps_client: ElectricityMaps,
-    responses: aioresponses,
+    responses: aiointercept,
 ) -> None:
     """Test invalid token response."""
     responses.get(
@@ -118,7 +125,7 @@ async def test_invalid_token(
 )
 async def test_not_ok_responses(
     electricitymaps_client: ElectricityMaps,
-    responses: aioresponses,
+    responses: aiointercept,
     filename: str,
     expected_exception: type[Exception],
 ) -> None:
@@ -137,7 +144,7 @@ async def test_not_ok_responses(
 
 async def test_latest_power_breakdown(
     electricitymaps_client: ElectricityMaps,
-    responses: aioresponses,
+    responses: aiointercept,
     snapshot: SnapshotAssertion,
 ) -> None:
     """Test latest_power_breakdown."""
@@ -157,7 +164,7 @@ async def test_latest_power_breakdown(
 
 async def test_power_breakdown_history(
     electricitymaps_client: ElectricityMaps,
-    responses: aioresponses,
+    responses: aiointercept,
     snapshot: SnapshotAssertion,
 ) -> None:
     """Test power_breakdown_history."""
@@ -177,7 +184,7 @@ async def test_power_breakdown_history(
 
 async def test_latest_carbon_intensity(
     electricitymaps_client: ElectricityMaps,
-    responses: aioresponses,
+    responses: aiointercept,
     snapshot: SnapshotAssertion,
 ) -> None:
     """Test latest_power_breakdown."""
@@ -197,7 +204,7 @@ async def test_latest_carbon_intensity(
 
 async def test_carbon_intensity_history(
     electricitymaps_client: ElectricityMaps,
-    responses: aioresponses,
+    responses: aiointercept,
     snapshot: SnapshotAssertion,
 ) -> None:
     """Test power_breakdown_history."""
