@@ -146,6 +146,7 @@ ignore = [
   "COM819", # avoid conflicts
   "ISC001", # avoid conflicts
   "ISC002", # avoid conflicts
+  "CPY001", # ignore missing copyright header
 ]
 select = ["ALL"]
 
