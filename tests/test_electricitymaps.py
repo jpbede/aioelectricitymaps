@@ -492,3 +492,32 @@ async def test_carbon_intensity_history(
         )
         == snapshot
     )
+
+
+async def test_null_estimation_method(
+    electricitymaps_client: ElectricityMaps,
+    responses: aiointercept,
+) -> None:
+    """Test a null estimationMethod deserializes to None, not 'None'."""
+    responses.get(
+        "https://api.electricitymaps.com/v3/carbon-intensity/history?zone=DE",
+        status=200,
+        headers={"Content-Type": "application/json"},
+        body=load_fixture("carbon_intensity_history.json"),
+    )
+    responses.get(
+        "https://api.electricitymaps.com/v3/power-breakdown/history?zone=DE",
+        status=200,
+        headers={"Content-Type": "application/json"},
+        body=load_fixture("power_breakdown_history.json"),
+    )
+    carbon_intensity = await electricitymaps_client.carbon_intensity_history(
+        ZoneRequest("DE"),
+    )
+    power_breakdown = await electricitymaps_client.power_breakdown_history(
+        ZoneRequest("DE"),
+    )
+    assert carbon_intensity.history[0].is_estimated is False
+    assert carbon_intensity.history[0].estimation_method is None
+    assert power_breakdown.history[0].is_estimated is False
+    assert power_breakdown.history[0].estimation_method is None

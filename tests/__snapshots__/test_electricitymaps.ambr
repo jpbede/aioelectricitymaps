@@ -18,7 +18,7 @@
       CarbonIntensity(
         carbon_intensity=599,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 5, 20, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 15, 48, 54, 12000, tzinfo=datetime.timezone.utc),
@@ -26,7 +26,7 @@
       CarbonIntensity(
         carbon_intensity=607,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 5, 21, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 11, 49, 4, 367000, tzinfo=datetime.timezone.utc),
@@ -34,7 +34,7 @@
       CarbonIntensity(
         carbon_intensity=599,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 5, 22, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 12, 52, 3, 415000, tzinfo=datetime.timezone.utc),
@@ -42,7 +42,7 @@
       CarbonIntensity(
         carbon_intensity=606,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 5, 23, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 7, 47, 41, 274000, tzinfo=datetime.timezone.utc),
@@ -50,7 +50,7 @@
       CarbonIntensity(
         carbon_intensity=623,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 0, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 7, 47, 41, 274000, tzinfo=datetime.timezone.utc),
@@ -58,7 +58,7 @@
       CarbonIntensity(
         carbon_intensity=636,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 1, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 7, 47, 34, 335000, tzinfo=datetime.timezone.utc),
@@ -66,7 +66,7 @@
       CarbonIntensity(
         carbon_intensity=628,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 2, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 9, 50, 45, 588000, tzinfo=datetime.timezone.utc),
@@ -74,7 +74,7 @@
       CarbonIntensity(
         carbon_intensity=633,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 3, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 9, 50, 45, 588000, tzinfo=datetime.timezone.utc),
@@ -82,7 +82,7 @@
       CarbonIntensity(
         carbon_intensity=641,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 4, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 10, 47, 36, 210000, tzinfo=datetime.timezone.utc),
@@ -90,7 +90,7 @@
       CarbonIntensity(
         carbon_intensity=635,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 5, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 10, 47, 39, 50000, tzinfo=datetime.timezone.utc),
@@ -98,7 +98,7 @@
       CarbonIntensity(
         carbon_intensity=632,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 6, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 13, 51, 49, 605000, tzinfo=datetime.timezone.utc),
@@ -106,7 +106,7 @@
       CarbonIntensity(
         carbon_intensity=616,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 7, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 17, 10, 50, 911000, tzinfo=datetime.timezone.utc),
@@ -114,7 +114,7 @@
       CarbonIntensity(
         carbon_intensity=583,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 8, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 17, 47, 22, 104000, tzinfo=datetime.timezone.utc),
@@ -122,7 +122,7 @@
       CarbonIntensity(
         carbon_intensity=541,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 9, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 17, 47, 22, 104000, tzinfo=datetime.timezone.utc),
@@ -130,7 +130,7 @@
       CarbonIntensity(
         carbon_intensity=511,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 10, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 17, 47, 22, 104000, tzinfo=datetime.timezone.utc),
@@ -138,7 +138,7 @@
       CarbonIntensity(
         carbon_intensity=492,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 11, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 18, 48, 27, 926000, tzinfo=datetime.timezone.utc),
@@ -146,7 +146,7 @@
       CarbonIntensity(
         carbon_intensity=503,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 12, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 18, 48, 27, 926000, tzinfo=datetime.timezone.utc),
@@ -154,7 +154,7 @@
       CarbonIntensity(
         carbon_intensity=526,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 13, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 18, 48, 7, 43000, tzinfo=datetime.timezone.utc),
@@ -162,7 +162,7 @@
       CarbonIntensity(
         carbon_intensity=563,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 14, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 17, 47, 22, 104000, tzinfo=datetime.timezone.utc),
@@ -170,7 +170,7 @@
       CarbonIntensity(
         carbon_intensity=613,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 15, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 18, 48, 27, 926000, tzinfo=datetime.timezone.utc),
@@ -178,7 +178,7 @@
       CarbonIntensity(
         carbon_intensity=627,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 16, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 18, 48, 7, 43000, tzinfo=datetime.timezone.utc),
@@ -186,7 +186,7 @@
       CarbonIntensity(
         carbon_intensity=633,
         emission_factor_type='lifecycle',
-        estimation_method='None',
+        estimation_method=None,
         is_estimated=False,
         timestamp=datetime.datetime(2024, 3, 6, 17, 0, tzinfo=datetime.timezone.utc),
         updated_at=datetime.datetime(2024, 3, 6, 18, 48, 7, 43000, tzinfo=datetime.timezone.utc),
@@ -304,7 +304,7 @@
     history=list([
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 2, 20, 47, 49, 346000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=42,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -373,7 +373,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 2, 21, 48, 36, 543000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=41,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -442,7 +442,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 2, 22, 50, 50, 836000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=43,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -511,7 +511,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 2, 23, 50, 24, 971000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=42,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -580,7 +580,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 0, 49, 13, 137000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=40,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -649,7 +649,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 1, 48, 52, 124000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=39,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -718,7 +718,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 2, 49, 7, 889000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=40,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -787,7 +787,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 3, 49, 51, 731000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=39,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -856,7 +856,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 4, 46, 28, 650000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=38,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -925,7 +925,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 5, 48, 52, 206000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=38,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -994,7 +994,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 6, 49, 9, 893000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=42,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1063,7 +1063,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 7, 49, 19, 45000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=43,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1132,7 +1132,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 8, 48, 25, 598000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=44,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1201,7 +1201,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 9, 50, 35, 125000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=48,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1270,7 +1270,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 10, 50, 32, 247000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=52,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1339,7 +1339,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 11, 47, 35, 958000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=53,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1408,7 +1408,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 12, 49, 55, 906000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=52,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1477,7 +1477,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 13, 48, 7, 412000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=50,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1546,7 +1546,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 14, 50, 33, 346000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=46,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1615,7 +1615,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 15, 48, 4, 95000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=41,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1684,7 +1684,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 16, 49, 37, 71000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=41,
         is_estimated=False,
         power_consumption_breakdown=dict({
@@ -1753,7 +1753,7 @@
       ),
       PowerBreakdown(
         created_at=datetime.datetime(2024, 3, 3, 17, 50, 57, 878000, tzinfo=datetime.timezone.utc),
-        estimation_method='None',
+        estimation_method=None,
         fossil_free_percentage=41,
         is_estimated=False,
         power_consumption_breakdown=dict({

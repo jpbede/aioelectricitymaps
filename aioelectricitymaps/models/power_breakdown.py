@@ -43,7 +43,9 @@ class PowerBreakdown:
     power_import_total: int = field(metadata=field_options(alias="powerImportTotal"))
     power_export_total: int = field(metadata=field_options(alias="powerExportTotal"))
     is_estimated: bool = field(metadata=field_options(alias="isEstimated"))
-    estimation_method: str = field(metadata=field_options(alias="estimationMethod"))
+    estimation_method: str | None = field(
+        metadata=field_options(alias="estimationMethod"),
+    )
 
 
 @dataclass(slots=True, frozen=True, kw_only=True)
